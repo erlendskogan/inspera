@@ -1,0 +1,300 @@
+{
+  "id": "demo",
+  "title": "DEMO0001 1 Demoeksamen – alle oppgavetyper",
+  "course": "DEMO0001",
+  "date": "2026-11-25",
+  "durationMinutes": 240,
+  "settings": {
+    "showMaxScore": true
+  },
+  "sections": [
+    {
+      "title": "Eksamen",
+      "items": [
+        {
+          "type": "info",
+          "id": "forside",
+          "title": "Frontpage",
+          "content": [
+            {
+              "type": "html",
+              "html": "<h3 style=\"margin-top:0\">Eksamensoppgave i DEMO0001</h3><h2 style=\"font-size:24px;margin:0.3em 0 1em\">Demoeksamen – alle oppgavetyper</h2><p><strong>Dato:</strong> 25.11.2026<br><strong>Tid:</strong> 09.00–13.00</p><p><strong>Faglig kontakt:</strong> Ola Nordmann<br><strong>Møter i eksamenslokalet:</strong> Nei</p><p><strong>Hjelpemiddelkode/Tillatte hjelpemidler:</strong> D – Ingen trykte eller håndskrevne hjelpemidler tillatt. Bestemt, enkel kalkulator tillatt.</p><h3>Annen informasjon</h3><p><strong>Les oppgavene nøye og gjør dine egne antagelser.</strong> Presiser i besvarelsen hvilke forutsetninger du har lagt til grunn i tolkning/avgrensing av oppgaven.</p><h3>Fagspesifikk informasjon</h3><p><strong>Vekting av oppgavene:</strong><br>Maks poeng står nederst i hver oppgave.</p><p><strong>Automatisk rettede oppgaver:</strong><br>Oppgave 1–7 rettes automatisk. Oppgi tallsvar med tre gjeldende siffer. Du kan bruke desimalkomma eller desimalpunktum.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Flervalg",
+      "items": [
+        {
+          "type": "question",
+          "id": "q-datasett",
+          "title": "Datasett",
+          "content": [
+            {
+              "type": "html",
+              "html": "<p>Vi skal trene en modell, velge hyperparametere og til slutt anslå hvor godt den ferdige modellen generaliserer til nye data. Hvordan bør vi dele opp datasettet?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "oppdeling",
+              "options": [
+                { "id": "a", "html": "I treningsdata og testdata. Vi validerer på alle dataene." },
+                { "id": "b", "html": "I treningsdata og valideringsdata. Vi tester på alle dataene." },
+                { "id": "c", "html": "I treningsdata, valideringsdata og testdata." },
+                { "id": "d", "html": "Vi trener, validerer og tester på alle dataene." }
+              ],
+              "correct": "c",
+              "points": 1,
+              "explanation": "<p>Treningsdata brukes til å tilpasse parametrene, valideringsdata til å velge hyperparametere, og testdata holdes helt utenfor til et endelig, forventningsrett anslag.</p>"
+            },
+            {
+              "type": "html",
+              "html": "<p>Deloppgaven under har samme type svaralternativer.</p><p><strong>Hva brukes valideringsdataene til?</strong></p>"
+            },
+            {
+              "type": "choice",
+              "id": "validering",
+              "prompt": "",
+              "options": [
+                { "id": "a", "html": "Å tilpasse modellparametrene." },
+                { "id": "b", "html": "Å velge hyperparametere, ved å sammenligne ytelsen til modeller trent med ulike hyperparameterverdier." },
+                { "id": "c", "html": "Å gi et forventningsrett anslag på hvor godt den ferdige modellen vil fungere på nye data." }
+              ],
+              "correct": "b",
+              "points": 1
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "q-hyper",
+          "title": "Hyperparametere",
+          "content": [
+            {
+              "type": "html",
+              "html": "<p>Hvilke av følgende er <em>hyperparametere</em> (velges før/utenfor treningen)?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "valg",
+              "multiple": true,
+              "scoring": "partial",
+              "options": [
+                { "id": "lr", "html": "Læringsraten \\(\\eta\\) i gradient descent" },
+                { "id": "trees", "html": "Antall trær i en random forest" },
+                { "id": "w", "html": "Vektene \\(\\mathbf{w}\\) i et nevralt nettverk" },
+                { "id": "lambda", "html": "Regulariseringsstyrken \\(\\lambda\\)" },
+                { "id": "b", "html": "Bias-leddet \\(b\\) i lineær regresjon" }
+              ],
+              "correct": ["lr", "trees", "lambda"],
+              "points": 2,
+              "explanation": "<p>Vekter og bias læres under trening og er derfor <em>parametere</em>. Læringsrate, antall trær og \\(\\lambda\\) velges utenfor treningen.</p>"
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "q-lr",
+          "title": "Gradient descent",
+          "content": [
+            {
+              "type": "html",
+              "html": "<p>Vi minimerer \\(f(w) = (w-3)^2\\) med gradient descent med startpunkt \\(w_0 = 0\\) og læringsrate \\(\\eta = 0.25\\). Oppdateringsregelen er</p><p>\\[ w_{t+1} = w_t - \\eta \\, f'(w_t). \\]</p><p>Hva er \\(w_1\\)?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "w1",
+              "orientation": "horizontal",
+              "options": [
+                { "id": "a", "html": "\\(0.75\\)" },
+                { "id": "b", "html": "\\(1.5\\)" },
+                { "id": "c", "html": "\\(3\\)" },
+                { "id": "d", "html": "\\(-1.5\\)" }
+              ],
+              "correct": "b",
+              "points": 1,
+              "explanation": "<p>\\(f'(w) = 2(w-3)\\), så \\(f'(0) = -6\\) og \\(w_1 = 0 - 0.25\\cdot(-6) = 1.5\\).</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Utfylling og nedtrekk",
+      "items": [
+        {
+          "type": "question",
+          "id": "q-bayes",
+          "title": "Bayes' regel",
+          "content": [
+            {
+              "type": "html",
+              "html": "<p>La \\(C\\) være hendelsen at en tilfeldig valgt person er syk, og \\(T\\) at personen tester positivt. Anta at \\(P(C) = 0.02\\), at testens sensitivitet er \\(P(T\\mid C) = 0.9\\) og at spesifisiteten er \\(P(T'\\mid C') = 0.95\\).</p>"
+            },
+            {
+              "type": "html",
+              "html": "<p><strong>a)</strong> Hva blir \\(P(T\\mid C')\\)? [[a]]</p><p><strong>b)</strong> Hva er sannsynligheten for at personen tester positivt? [[b]]</p><p><strong>c)</strong> Hva blir \\(P(C\\mid T)\\)? [[c]]</p>",
+              "fields": {
+                "a": { "type": "number", "correct": 0.05, "tolerance": 0.0005, "points": 1, "label": "a" },
+                "b": { "type": "number", "correct": 0.067, "tolerance": 0.0005, "points": 2, "label": "b", "explanation": "\\(P(T) = 0.9\\cdot 0.02 + 0.05\\cdot 0.98 = 0.067\\)" },
+                "c": { "type": "number", "correct": 0.2687, "tolerance": 0.001, "points": 2, "label": "c", "explanation": "\\(P(C\\mid T) = \\frac{0.018}{0.067} \\approx 0.269\\)" }
+              }
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "q-begrep",
+          "title": "Begreper",
+          "content": [
+            {
+              "type": "html",
+              "html": "<p>Fyll inn riktig begrep (ett eller to ord).</p><p>Når vi deler treningsdataene i \\(k\\) like store deler og lar hver del være valideringssett én gang, kalles det [[kv]].</p><p>En modell som presterer svært godt på treningsdata, men dårlig på nye data, sies å være [[of]].</p>",
+              "fields": {
+                "kv": { "type": "text", "width": 22, "correct": ["kryssvalidering", "k-fold kryssvalidering", "k-fold-kryssvalidering", "cross validation", "cross-validation", "k-fold cross validation", "k-fold cross-validation"], "points": 1 },
+                "of": { "type": "text", "width": 14, "correct": ["overtilpasset", "overtilpasset (overfitting)", "overfittet", "overfitted", "overfitting"], "points": 1 }
+              }
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "q-aktivering",
+          "title": "Aktiveringsfunksjoner",
+          "content": [
+            {
+              "type": "html",
+              "html": "<p>Velg verdimengden til hver aktiveringsfunksjon i kolonnen «Verdimengde».</p><table><tbody><tr><td style=\"width:160px\"><strong>Funksjon</strong></td><td style=\"width:220px\"><strong>Verdimengde</strong></td></tr><tr><td>Sigmoid \\(\\sigma(z)\\)</td><td>[[sig]]</td></tr><tr><td>\\(\\tanh(z)\\)</td><td>[[tanh]]</td></tr><tr><td>ReLU \\(\\max(0,z)\\)</td><td>[[relu]]</td></tr></tbody></table>",
+              "fields": {
+                "sig": { "type": "dropdown", "options": ["(0, 1)", "(−1, 1)", "[0, ∞)", "(−∞, ∞)"], "correct": "(0, 1)", "points": 1 },
+                "tanh": { "type": "dropdown", "options": ["(0, 1)", "(−1, 1)", "[0, ∞)", "(−∞, ∞)"], "correct": "(−1, 1)", "points": 1 },
+                "relu": { "type": "dropdown", "options": ["(0, 1)", "(−1, 1)", "[0, ∞)", "(−∞, ∞)"], "correct": "[0, ∞)", "points": 1 }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Matrise",
+      "items": [
+        {
+          "type": "question",
+          "id": "q-kmeans",
+          "title": "k-means",
+          "content": [
+            {
+              "type": "html",
+              "html": "<p>Avgjør om påstandene om k-means er sanne eller usanne.</p>"
+            },
+            {
+              "type": "matrix",
+              "id": "pastander",
+              "columns": [
+                { "id": "sant", "html": "Sant" },
+                { "id": "usant", "html": "Usant" }
+              ],
+              "rows": [
+                { "id": "r1", "html": "k-means finner alltid globalt optimum.", "correct": "usant" },
+                { "id": "r2", "html": "Resultatet kan avhenge av startsentroidene.", "correct": "sant" },
+                { "id": "r3", "html": "k-means fungerer dårlig på ikke-konvekse klynger.", "correct": "sant" },
+                { "id": "r4", "html": "Antall klynger \\(k\\) læres automatisk av algoritmen.", "correct": "usant" }
+              ],
+              "pointsPerRow": 0.5,
+              "explanation": "<p>k-means konvergerer til et lokalt optimum som avhenger av initialiseringen, og \\(k\\) må velges på forhånd.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Langsvar",
+      "items": [
+        {
+          "type": "question",
+          "id": "q-biasvarians",
+          "title": "Bias og varians",
+          "content": [
+            {
+              "type": "html",
+              "html": "<p>Forklar hva som menes med <em>bias</em> og <em>varians</em> for en læringsalgoritme, og hvordan modellkompleksitet påvirker de to. Bruk gjerne et eksempel.</p>"
+            },
+            {
+              "type": "essay",
+              "id": "svar",
+              "points": 5,
+              "solution": "<p><strong>Bias</strong> er systematisk feil fordi modellen er for enkel til å fange den sanne sammenhengen (underfitting). <strong>Varians</strong> er hvor mye den lærte modellen endrer seg med ulike treningssett (overfitting).</p><p>Økt kompleksitet gir typisk lavere bias og høyere varians. Forventet testfeil = bias² + varians + irredusibel støy, så man ser etter et kompromiss – f.eks. polynomgrad valgt med kryssvalidering.</p>",
+              "rubric": "<ul><li>Riktig definisjon av bias (1p) og varians (1p)</li><li>Sammenheng med kompleksitet (2p)</li><li>Godt eksempel eller dekomponering (1p)</li></ul>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Nevrale nettverk (delt visning)",
+      "items": [
+        {
+          "type": "group",
+          "id": "g-nn",
+          "title": "Nevralt nettverk",
+          "stimulus": [
+            { "type": "image", "src": "img/nettverk.svg", "alt": "Fullt koblet nettverk med 2 input, 3 skjulte nevroner og 1 output", "width": 460 },
+            {
+              "type": "html",
+              "html": "<p>Figuren viser et fullt koblet nevralt nettverk med to input, ett skjult lag med tre nevroner (ReLU) og ett output-nevron. Alle nevroner i skjult lag og output har et bias-ledd.</p><p>Deloppgavene til høyre handler om dette nettverket.</p>"
+            }
+          ],
+          "questions": [
+            {
+              "id": "g-nn-1",
+              "title": "Antall parametere",
+              "content": [
+                {
+                  "type": "html",
+                  "html": "<p>Hvor mange trenbare parametere (vekter + bias) har nettverket? [[n]]</p>",
+                  "fields": {
+                    "n": { "type": "number", "correct": 13, "points": 1, "width": 4, "explanation": "\\(2\\cdot 3 + 3\\) i skjult lag og \\(3\\cdot 1 + 1\\) i output: \\(9 + 4 = 13\\)." }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "g-nn-2",
+              "title": "Output-aktivering",
+              "content": [
+                { "type": "html", "html": "<p>Nettverket skal brukes til binær klassifisering. Hvilken aktiveringsfunksjon passer best i output-nevronet?</p>" },
+                {
+                  "type": "choice",
+                  "id": "akt",
+                  "options": [
+                    { "id": "relu", "html": "ReLU" },
+                    { "id": "sigmoid", "html": "Sigmoid" },
+                    { "id": "lin", "html": "Lineær (identitet)" }
+                  ],
+                  "correct": "sigmoid",
+                  "points": 1
+                }
+              ]
+            },
+            {
+              "id": "g-nn-3",
+              "title": "Forsvinnende gradient",
+              "content": [
+                { "type": "html", "html": "<p>Forklar kort hvorfor ReLU i skjulte lag ofte gir mindre problemer med forsvinnende gradienter enn sigmoid.</p>" },
+                {
+                  "type": "essay",
+                  "id": "svar",
+                  "points": 2,
+                  "minHeight": 140,
+                  "solution": "<p>Sigmoid har derivert maks 0,25 og nær 0 i metning, så produktet av mange slike faktorer krymper eksponentielt bakover. ReLU har derivert 1 for positive input, så gradienten ikke dempes.</p>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

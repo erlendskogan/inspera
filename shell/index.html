@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Inspera Assessment - Prøver</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    :root { --ntnu-blue: #00509e; --ntnu-dark: #003b73; --bg: #f2f2f2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; font-size: 16px; background: #fff; color: #000; }
+    .top { max-width: 720px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 14px 12px; }
+    .logo { display: flex; align-items: center; gap: 6px; font-family: Georgia, "Times New Roman", serif; font-size: 22px; letter-spacing: 1px; color: #000; }
+    .logo .mark { width: 16px; height: 16px; background: var(--ntnu-blue); border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; }
+    .logo .mark::after { content: ""; width: 7px; height: 7px; border: 2px solid #fff; border-radius: 2px; }
+    .top .icons { display: flex; gap: 16px; color: #333; font-size: 15px; }
+    .banner { max-width: 720px; margin: 0 auto; background: var(--ntnu-blue); color: #fff; }
+    .banner .inner { padding: 14px 26px 10px; }
+    .banner small { font-size: 11px; opacity: .9; }
+    .banner h1 { margin: 4px 0 14px; font-size: 22px; }
+    .tabs { display: flex; gap: 2px; background: var(--ntnu-dark); padding: 0 16px; }
+    .tabs button { background: none; border: 0; color: #cfe0f3; padding: 12px 10px 10px; font-size: 13px; cursor: pointer; border-bottom: 2px solid transparent; }
+    .tabs button.active { color: #fff; border-bottom-color: #fff; }
+    main { max-width: 720px; margin: 0 auto; padding: 16px 0 60px; }
+    .card { background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.14); margin: 0 0 22px; padding: 16px 20px 20px; }
+    .card .row1 { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #333; }
+    .tag { display: inline-block; border: 1px solid #444; font-size: 9px; padding: 1px 4px; margin-right: 4px; letter-spacing: .5px; text-transform: uppercase; }
+    .tag.dark { background: #222; color: #fff; border-color: #222; }
+    .card h2 { font-size: 18px; font-weight: normal; margin: 12px 0 8px; }
+    .meta { font-size: 12px; color: #333; margin-bottom: 12px; }
+    .meta i { margin: 0 4px 0 6px; }
+    .status { font-size: 12px; padding: 10px 12px; background: #fff9e6; margin: 0 -20px 14px; display: flex; align-items: center; gap: 8px; }
+    .status.done { background: #fff9e6; }
+    .status.done i { color: #2e7d32; }
+    .status.progress i { color: #b26b00; }
+    .status.new { background: #f3f7fb; }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-block; font-size: 12px; padding: 8px 14px; border: 1px solid var(--ntnu-blue); color: var(--ntnu-blue); text-decoration: none; background: #fff; cursor: pointer; }
+    .btn.primary { background: var(--ntnu-blue); color: #fff; }
+    .btn:hover { background: #e8f0f8; }
+    .btn.primary:hover { background: var(--ntnu-dark); }
+    .empty { text-align: center; color: #444; padding: 40px 20px; line-height: 1.6; }
+    .empty code { background: #f2f2f2; padding: 2px 5px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 18px; font-size: 13px; }
+    .filters .lbl { color: #333; margin-right: 2px; }
+    .chip { border: 1px solid #949494; background: #fff; border-radius: 16px; padding: 5px 12px; font-size: 12px; cursor: pointer; color: #000; }
+    .chip:hover { background: #e4e4e4; }
+    .chip.active { background: #2a6c96; border-color: #2a6c96; color: #fff; }
+    .chip .n { opacity: .75; margin-left: 4px; }
+    .search { margin-left: auto; border: 1px solid #949494; padding: 6px 8px; font-size: 13px; min-width: 180px; }
+    .group-title { font-size: 14px; font-weight: bold; color: #333; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #ccc; }
+    .group-title:first-of-type { margin-top: 6px; }
+    .err { background: #fdeaea; border-left: 4px solid #b30f0f; padding: 14px 18px; margin: 16px 0; font-size: 14px; line-height: 1.5; }
+    @media (max-width: 760px) { main, .banner, .top { margin: 0 16px; } .search { margin-left: 0; width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="logo"><span class="mark"></span>NTNU</div>
+    <div class="icons"><i class="fa fa-bell-o"></i><i class="fa fa-user-circle-o"></i></div>
+  </div>
+  <div class="banner">
+    <div class="inner"><small>Kandidat</small><h1>Velkommen</h1></div>
+    <div class="tabs">
+      <button class="active" data-tab="all">Øvingsprøver</button>
+      <button data-tab="delivered">Tidligere prøver</button>
+    </div>
+  </div>
+  <main>
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+  </main>
+
+  <script>
+    (function () {
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const list = document.getElementById('list');
+      const filters = document.getElementById('filters');
+      let exams = [];
+      let tab = 'all';
+      let category = 'Alle';
+      let query = '';
+      const CAT_KEY = 'inspera-shell:dashboard-category';
+      try { category = localStorage.getItem(CAT_KEY) || 'Alle'; } catch (e) { /* ignorer */ }
+      const catOf = (e) => e.category || 'Andre';
+      const categories = () => [...new Set(exams.map(catOf))];
+
+      function renderFilters() {
+        const cats = categories();
+        if (!cats.includes(category)) category = 'Alle';
+        if (cats.length < 2 && exams.length < 6) { filters.innerHTML = ''; return; }
+        const chip = (c, n) => `<button class="chip${c === category ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)}<span class="n">${n}</span></button>`;
+        filters.innerHTML = '<span class="lbl">Vis:</span>' + chip('Alle', exams.length)
+          + cats.map((c) => chip(c, exams.filter((e) => catOf(e) === c).length)).join('')
+          + `<input class="search" type="search" placeholder="Søk etter eksamen …" value="${esc(query)}">`;
+        filters.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
+          category = b.dataset.cat;
+          try { localStorage.setItem(CAT_KEY, category); } catch (e) { /* ignorer */ }
+          renderFilters(); render();
+        }));
+        filters.querySelector('.search').addEventListener('input', (ev) => { query = ev.target.value; render(); });
+      }
+
+      function state(id) {
+        try { return JSON.parse(localStorage.getItem('inspera-shell:' + id) || 'null'); } catch (e) { return null; }
+      }
+
+      function render() {
+        const q = query.trim().toLowerCase();
+        const rows = exams.filter((e) => {
+          const s = state(e.id);
+          if (category !== 'Alle' && catOf(e) !== category) return false;
+          if (q && !`${e.title} ${e.course || ''} ${e.date || ''} ${catOf(e)}`.toLowerCase().includes(q)) return false;
+          return tab === 'delivered' ? s && s.delivered : !(s && s.delivered);
+        });
+        if (!exams.length) {
+          list.innerHTML = '<div class="empty">Ingen eksamener funnet.<br>Legg en eksamen i <code>inbox/</code> og be Claude konvertere den,<br>eller kjør <code>python3 tools/validate.py --all</code> for å oppdatere listen.</div>';
+          return;
+        }
+        if (!rows.length) {
+          list.innerHTML = '<div class="empty">Ingen prøver</div>';
+          return;
+        }
+        const multi = category === 'Alle' && categories().length > 1;
+        let lastCat = null;
+        list.innerHTML = rows.map((e) => {
+          let head = '';
+          if (multi && catOf(e) !== lastCat) { lastCat = catOf(e); head = `<div class="group-title">${esc(lastCat)}</div>`; }
+          const s = state(e.id);
+          let status = '<div class="status new"><i class="fa fa-circle-o"></i>Ikke startet</div>';
+          let btn = 'Start prøven';
+          if (s && s.delivered) {
+            status = `<div class="status done"><i class="fa fa-check"></i>Du leverte ${new Date(s.deliveredAt).toLocaleDateString('nb-NO')}</div>`;
+            btn = 'Se besvarelse';
+          } else if (s && Object.keys(s.answers || {}).length) {
+            status = `<div class="status progress"><i class="fa fa-pencil"></i>Påbegynt – ${Object.keys(s.answers).length} svar lagret</div>`;
+            btn = 'Fortsett';
+          }
+          const meta = [
+            e.date ? `<i class="fa fa-calendar-o"></i>${esc(e.date)}` : '',
+            e.durationMinutes ? `<i class="fa fa-clock-o"></i>${Math.round(e.durationMinutes / 60 * 10) / 10} time(r)` : '',
+            `<i class="fa fa-list"></i>${e.questions} oppgaver`,
+            e.maxScore ? `<i class="fa fa-star-o"></i>${e.maxScore} poeng` : '',
+          ].filter(Boolean).join('');
+          return `${head}<div class="card">
+            <div class="row1"><div><span class="tag">Individuell</span>${s && s.delivered ? '<span class="tag dark">Levert</span>' : ''}</div><div>${esc(e.course || '')}</div></div>
+            <h2>${esc(e.title)}</h2>
+            <div class="meta">${meta}</div>
+            ${status}
+            <div class="btns"><a class="btn primary" href="player.html?exam=${encodeURIComponent(e.id)}">${btn}</a></div>
+          </div>`;
+        }).join('');
+      }
+
+      document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('active', x === b));
+        tab = b.dataset.tab;
+        render();
+      }));
+
+      function loadManifest() {
+        if (location.protocol !== 'file:') {
+          return fetch('../exams/manifest.json', { cache: 'no-store' })
+            .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+        }
+        // Åpnet som fil: fetch() er blokkert, så bruk JS-kopien som validate.py skriver
+        return new Promise((resolve, reject) => {
+          const sc = document.createElement('script');
+          sc.src = '../exams/manifest.js';
+          sc.onload = () => (window.INSPERA_MANIFEST ? resolve(window.INSPERA_MANIFEST) : reject(new Error('manifest.js er tom')));
+          sc.onerror = () => reject(new Error('fant ikke exams/manifest.js'));
+          document.head.appendChild(sc);
+        });
+      }
+
+      loadManifest()
+        .then((m) => {
+          // Sorter: kategori i rekkefølgen de først dukker opp i manifestet (eller etter "categoryOrder"), så dato nyest først
+          exams = m.exams || [];
+          const order = m.categoryOrder || [];
+          const rank = (c) => { const i = order.indexOf(c); return i < 0 ? 999 : i; };
+          exams.sort((a, b) => rank(catOf(a)) - rank(catOf(b)) || catOf(a).localeCompare(catOf(b), 'nb')
+            || (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title, 'nb'));
+          renderFilters(); render();
+        })
+        .catch((err) => {
+          list.innerHTML = `<div class="err"><strong>Fant ikke prøvelisten</strong> (${esc(err.message)}).<br>
+            Kjør <code>python3 tools/validate.py --all</code> for å lage <code>exams/manifest.json</code> og <code>exams/manifest.js</code>.</div>`;
+        });
+    }());
+  </script>
+</body>
+</html>

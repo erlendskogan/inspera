@@ -1,0 +1,35 @@
+{
+  "generated": "tools/validate.py",
+  "exams": [
+    {
+      "id": "demo",
+      "title": "DEMO0001 1 Demoeksamen – alle oppgavetyper",
+      "course": "DEMO0001",
+      "date": "2026-11-25",
+      "durationMinutes": 240,
+      "questions": 9,
+      "maxScore": 26.0,
+      "interactionTypes": {
+        "Flervalg": 4,
+        "Flervalg (flere svar)": 1,
+        "Numerisk": 4,
+        "Tekstfelt": 2,
+        "Nedtrekk": 3,
+        "Matrise": 1,
+        "Langsvar": 2
+      }
+    },
+    {
+      "id": "tdt4172-h2025",
+      "title": "TDT4172 1 Introduksjon til maskinlæring",
+      "course": "TDT4172",
+      "date": "2025-12-01",
+      "durationMinutes": 240,
+      "questions": 10,
+      "maxScore": 100.0,
+      "interactionTypes": {
+        "Flervalg": 40
+      }
+    }
+  ]
+}

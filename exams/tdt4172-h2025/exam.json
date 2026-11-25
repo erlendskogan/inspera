@@ -1,0 +1,1330 @@
+{
+  "id": "tdt4172-h2025",
+  "title": "TDT4172 1 Introduksjon til maskinlæring",
+  "course": "TDT4172",
+  "date": "2025-12-01",
+  "durationMinutes": 240,
+  "settings": {
+    "showMaxScore": true,
+    "shuffleOptions": false,
+    "autoDeliver": false
+  },
+  "sections": [
+    {
+      "title": "Eksamen",
+      "items": [
+        {
+          "type": "info",
+          "id": "forside",
+          "title": "Frontpage",
+          "content": [
+            {
+              "type": "html",
+              "html": "<h2>Eksamensoppgave i TDT4172 - Introduksjon til maskinlæring</h2>\n<p>Dato: 01.12.2025<br>Tid: 15.00 – 19.00</p>\n<p>Faglig kontakt: Massimiliano Ruocco<br>Møter i eksamenslokalet: Nei</p>\n<p>Hjelpemiddelkode/Tillatte hjelpemidler: D / Ingen trykte eller håndskrevne hjelpemidler tillatt. Bestemt, enkel kalkulator tillatt.</p>\n<p><strong>ANNEN INFORMASJON:</strong></p>\n<p>Les oppgavene nøye og gjør dine egne antagelser. Presiser i besvarelsen hvilke forutsetninger du har lagt til grunn i tolkning/avgrensing av oppgaven.</p>\n<p>Dersom det er direkte feil eller mangler i oppgavesettet og du ikke kan gjøre dine egne antagelser, vises det til informasjon om klage på formelle feil på NTNU sin nettside om «Begrunnelse og klage»</p>\n<p><strong>FAGSPESIFIKK INFORMASJON</strong></p>\n<p><strong>Ingen papirhåndtegninger:</strong><br>Denne eksamenen tillater ikke bruk av håndtegninger. Har du likevel fått utdelt skanne-ark, er dette en feil. Arkene vil ikke bli akseptert for innlevering, og de vil derfor heller ikke sendes til sensur.</p>\n<p><strong>Vekting av oppgavene:</strong><br>Denne eksamenen inneholder flervalgsoppgaver organisert i ti grupper på fire spørsmål hver. Hver gruppe vurderes separat etter følgende regler:</p>\n<p>For hver av de fire spørsmålene i gruppen får du følgende poeng</p>\n<ul><li>Riktig svar: +2,5 poeng</li><li>Feil svar (et alternativ er valgt, men ikke korrekt): −0,83 poeng</li><li>Ikke besvart: 0 poeng</li></ul>\n<p>Merk at dersom du først har valgt et svaralternativ, kan du ikke velge det bort igjen. Da må du svare på det spørsmålet. Med andre ord mister du muligheten til å la et spørsmål stå blankt så fort du har trykket på et alternativ.</p>\n<p>Poengsummen for hver gruppe er summen av poengene for de fire enkeltspørsmålene.<br>For alle spørsmålene gjelder en null-grense: dersom summen for denne gruppen blir negativ, settes verdien til 0. Den totale poengsummen på eksamen er summen av poengene fra alle gruppene.</p>\n<p><strong>Trekk fra/avbrutt eksamen:</strong><br>Dersom du ønsker å levere blankt/avbryte eksamen, gå til “hamburgermenyen” i øvre høyre hjørne og velg «Lever blankt». Dette kan ikke angres selv om prøven fremdeles er åpen.</p>\n<p><strong>Tilgang til besvarelse:</strong><br>Etter eksamen finner du besvarelsen din under tidligere prøver i Inspera. Merk at det kan ta én virkedag før eventuelle håndtegninger vil være tilgjengelige under «tidligere prøver».</p>"
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "part1",
+          "title": "Part 1",
+          "minScore": 0,
+          "content": [
+            {
+              "type": "html",
+              "html": "<p><strong>Spørsmål 1</strong></p><p>-----------------</p><p>Du har et datasett som inneholder:</p><ul><li><em>Region</em> (kategorisk, 5 mulige verdier)</li><li><em>Daily_usage</em> (kontinuerlig)</li><li><em>Paid_user</em> (kategorisk, verdier = {yes, no})</li><li><em>Converted</em> (target, {0,1})</li></ul><p>Du planlegger å trene en logistisk <strong>regresjonsmodell</strong>. Hvilket av følgende preprosesseringsteg er <strong>korrekt</strong> og <strong>nødvendig</strong>?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s1",
+              "prompt": "Velg ett alternativ:",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Transformer de kategoriske variablene Region og Paid_user til numeriske verdier før trening"
+                },
+                {
+                  "id": "b",
+                  "html": "Normaliser Converted slik at gjennomsnittet er 0 før trening"
+                },
+                {
+                  "id": "c",
+                  "html": "Tilpass skaleringen av Daily_usage på hele datasettet for å sikre konsistent skalering"
+                },
+                {
+                  "id": "d",
+                  "html": "Fjern alle kategoriske variabler fordi logistisk regresjon kun støtter numeriske input"
+                }
+              ],
+              "correct": "a",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 2</strong></p><p>-----------------</p><p>Du har en <strong>logistisk regresjonsmodell</strong> som produserer prediksjoner ved hjelp av \\(\\hat{y} = \\sigma(w^T x + b)\\) der sigmoid-funksjonen er definert som<br>\\(\\sigma(z) = \\frac{1}{1+e^{-z}}\\)</p><p>Hvilket utsagn beskriver <strong>korrekt hva output \\(\\hat{y}\\)</strong> er?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s2",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Outputen er alltid nøyaktig 0 eller 1"
+                },
+                {
+                  "id": "b",
+                  "html": "Outputen er garantert å være lik den sanne sannsynligheten for hendelsen"
+                },
+                {
+                  "id": "c",
+                  "html": "Outputen er en verdi i intervallet (0,1) og kan tolkes som modellens estimerte sannsynlighet"
+                },
+                {
+                  "id": "d",
+                  "html": "Outputen avhenger ikke av modellparametrene w og b etter trening"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 3</strong></p><p>-----------------</p><p>Under trening av en <strong>logistisk regresjonsmodell</strong> med <strong>gradient descent</strong> begynner <strong>trenings</strong>-<strong>losset</strong> å oscillere i stedet for å <strong>minke jevnt</strong>. Anta at implementasjonen er korrekt.</p><p>Hva er den <strong>mest sannsynlige</strong> årsaken?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s3",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Modellen inneholder for mange parametere til at gradient descent kan brukes"
+                },
+                {
+                  "id": "b",
+                  "html": "Datasettet er perfekt lineært separerbart"
+                },
+                {
+                  "id": "c",
+                  "html": "Sigmoid-funksjonen σ(z) er ikke deriverbar"
+                },
+                {
+                  "id": "d",
+                  "html": "Læringsraten er for høy"
+                }
+              ],
+              "correct": "d",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 4</strong></p><p>-----------------</p><p>Hvis du bruker <strong>min–maks-skalering</strong> på en feature <em>x</em>, hva er riktig måte å utføre skaleringen på når du trener og evaluerer en modell?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s4",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Tilpass skaleringen på hele datasettet, og splitt deretter i trening og test"
+                },
+                {
+                  "id": "b",
+                  "html": "Tilpass skaleringen kun på testdatasettet, og bruk den deretter på treningsdatasettet"
+                },
+                {
+                  "id": "c",
+                  "html": "Splitt datasettet i trening og test, tilpass skaleringen kun på treningsdatasettet, og bruk den på testdatasettet"
+                },
+                {
+                  "id": "d",
+                  "html": "Tilpass separate skaleringer uavhengig på treningsdatasettet og testdatasettet"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "part2",
+          "title": "Part 2",
+          "minScore": 0,
+          "content": [
+            {
+              "type": "html",
+              "html": "<p><strong>Spørsmål 1</strong></p><p>-----------------</p><p>I en binær klassifikasjonssetting beregnes posterior sannsynligheten som:</p><p>\\(p(C=1|x) = \\frac{p(C=1)p(x|C=1)}{p(x)}\\)</p><p>Hva er hensikten med leddet \\(p(x)\\)?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s1",
+              "prompt": "Velg ett alternativ:",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Det er avhengig av klasseverdien og må beregnes separat for hver klasse"
+                },
+                {
+                  "id": "b",
+                  "html": "Det representerer sannsynligheten for å observere <em>x</em> når klassen er <em>C</em> = 1"
+                },
+                {
+                  "id": "c",
+                  "html": "Det sikrer at posterior sannsynlighetene over alle klasser utgjør en gyldig sannsynlighetsfordeling"
+                },
+                {
+                  "id": "d",
+                  "html": "Det bestemmer hvilken klasse som har størst posterior sannsynlighet"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 2</strong></p><p>-----------------</p><p>En Naïve Bayes-klassifikator brukes på et datasett med e-poster med følgende features:</p><ul><li>x1 : antall ganger ordet \"offer\" forekommer</li><li>x2 : antall ganger ordet \"free\" forekommer</li><li>x3 : antall lenker i e-posten</li></ul><p>Likelihood beregnes som:<br>\\(p(x_1,x_2,x_3|C=spam) = p(x_1|C=spam)p(x_2|C=spam)p(x_3|C=spam)\\)</p><p>Hvilket utsagn er korrekt?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s2",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Uavhengighetsantakelsen kreves kun for numeriske features"
+                },
+                {
+                  "id": "b",
+                  "html": "Feature-ene må være statistisk uavhengige i det faktiske datasettet"
+                },
+                {
+                  "id": "c",
+                  "html": "Modellen antar betinget uavhengighet selv om den sanne datadistribusjonen bryter denne antakelsen"
+                },
+                {
+                  "id": "d",
+                  "html": "Hvis feature-ene er avhengige, kan klassifikatoren ikke beregne posterior"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 3</strong></p><p>-----------------</p><p>I et produksjonsdatasett med 10 000 enheter er 9 800 merket som normale og 200 som defekte. Random oversampling brukes ved å duplisere minoritetsklassen til begge klasser har lik størrelse. Hvilket utfall er mest sannsynlig?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s3",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Oversampling endrer den underliggende sannsynlighetsfordelingen til minoritetsklassen"
+                },
+                {
+                  "id": "b",
+                  "html": "Oversampling reduserer antall eksempler i majoritetsklassen"
+                },
+                {
+                  "id": "c",
+                  "html": "Klassifikatoren blir mindre tilbøyelig til å overtilpasse fordi klassene er numerisk balanserte"
+                },
+                {
+                  "id": "d",
+                  "html": "Klassifikatoren kan overtilpasse fordi identiske eksempler fra minoritetsklassen gjentas i treningsdataene"
+                }
+              ],
+              "correct": "d",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 4</strong></p><p>-----------------</p><p>Et beslutningstre vurderer tre mulige features for rotnoden. Gini-impuriteten G etter splitt er:</p><p>Feature A: G = 0.28<br>Feature B: G = 0.41<br>Feature C: G = 0.07</p><p>Hvilken feature bør velges for splitten?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s4",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Alle features gir gyldige split, så valget påvirker ikke impuriteten"
+                },
+                {
+                  "id": "b",
+                  "html": "Feature A"
+                },
+                {
+                  "id": "c",
+                  "html": "Feature C"
+                },
+                {
+                  "id": "d",
+                  "html": "Feature B"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "part3",
+          "title": "Part 3",
+          "minScore": 0,
+          "content": [
+            {
+              "type": "html",
+              "html": "<p><strong>Spørsmål 1</strong></p><p>-----------------</p><p>Bagging trener flere modeller på ulike bootstrap-samples (sampling med tilbakelegging).</p><p>Hva er den primære effekten av å bruke bootstrap-samples i denne sammenhengen?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s1",
+              "prompt": "Velg ett alternativ:",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Det øker variabilitet mellom modellene ved å sikre at modellene trenes på ulike datasett"
+                },
+                {
+                  "id": "b",
+                  "html": "Det endrer modellarkitekturen slik at trærne ikke kan vokse dypt"
+                },
+                {
+                  "id": "c",
+                  "html": "Det gjør alle modellene identiske fordi de mottar lignende treningsinput"
+                },
+                {
+                  "id": "d",
+                  "html": "Det reduserer bias ved å tvinge hver modell til å bruke alle de opprinnelige treningsdataene"
+                }
+              ],
+              "correct": "a",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 2</strong></p><p>-----------------</p><p>Random Forests introduserer tilfeldighet ved (1) å sample treningsdata med tilbakelegging og (2) å velge et tilfeldig subsets av features ved hver split.</p><p>Hva er hensikten med å bruke begge disse idéene for å introdusere tilfeldigheter?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s2",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Å redusere korrelasjonen mellom trærne slik at ensemblet blir mer robust"
+                },
+                {
+                  "id": "b",
+                  "html": "Å sikre at hvert tre undersøker alle features like ofte"
+                },
+                {
+                  "id": "c",
+                  "html": "Å garantere at alle trær vokser til samme maksimale dybde"
+                },
+                {
+                  "id": "d",
+                  "html": "Å unngå å bruke bootstrapping når trærne bygges"
+                }
+              ],
+              "correct": "a",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 3</strong></p><p>-----------------</p><p>I AdaBoost starter alle datapunkter med samme vekt. Etter at en svak læringsmodell er trent oppdateres vektene på datapunktene.</p><p>Hvilke datapunkter får økt vekt?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s3",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Datapunkter som tilhører klassen med flest observasjoner"
+                },
+                {
+                  "id": "b",
+                  "html": "Et tilfeldig utvalg datapunkter valgt før hver iterasjon"
+                },
+                {
+                  "id": "c",
+                  "html": "Datapunkter som ble klassifisert riktig av den forrige modellen"
+                },
+                {
+                  "id": "d",
+                  "html": "Datapunkter som ble klassifisert feil av den forrige modellen"
+                }
+              ],
+              "correct": "d",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 4</strong></p><p>-----------------</p><p>I gradient boosting for regresjon trenes hver nye svake læringsmodell til å approksimere forskjellen mellom den sanne target-verdien og den nåværende modellens prediksjon. Denne forskjellen kalles pseudo-residualer.</p><p>Hva er hensikten med å tilpasse hver ny modell til disse pseudo-residualene?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s4",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Å modellere den gjenværende feilen slik at hver ny modell fokuserer på det de forrige modellene ikke klarte å predikere"
+                },
+                {
+                  "id": "b",
+                  "html": "Å beregne klasse­sannsynligheter som brukes i majoritetsvotering i den endelige prediksjonen"
+                },
+                {
+                  "id": "c",
+                  "html": "Å tilføre tilfeldig variasjon i modellen for å gjøre trærne mer ulike"
+                },
+                {
+                  "id": "d",
+                  "html": "Å bestemme hyperparametere som antall boosting-runder"
+                }
+              ],
+              "correct": "a",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "part4",
+          "title": "Part 4",
+          "minScore": 0,
+          "content": [
+            {
+              "type": "html",
+              "html": "<p><strong>Spørsmål 1</strong></p><p>-----------------</p><p>Lineær regresjon trenes ofte ved å minimere mean squared error (MSE):<br>\\(MSE = \\frac{1}{2N}\\sum(\\hat{y}^{(i)} - f(x^{(i)}))^2\\)</p><p>Hvorfor er MSE et naturlig valg under standardantakelsene for lineær regresjon?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s1",
+              "prompt": "Velg ett alternativ:",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Fordi det å minimere MSE tilsvarer å maksimere likelihood under Gaussisk støy"
+                },
+                {
+                  "id": "b",
+                  "html": "Fordi MSE gjør at man slipper å beregne deriverte"
+                },
+                {
+                  "id": "c",
+                  "html": "Fordi MSE alltid gir sparse parameterverdier (dvs mange verdier blir 0)"
+                },
+                {
+                  "id": "d",
+                  "html": "Fordi MSE garanterer at outliers har liten innflytelse"
+                }
+              ],
+              "correct": "a",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 2</strong></p><p>-----------------</p><p>En regresjonsmodell trenes og evalueres på et treningssett og et separat valideringssett. Følgende oppførsel observeres:</p><ul><li><strong>Treningsfeilen blir svært liten</strong></li><li><strong>Valideringsfeilen slutter å forbedre seg og øker deretter</strong></li><li><strong>Modellens prediksjoner endrer seg merkbart</strong> når den trenes på en annen <strong>tilfeldig datasplitt</strong></li></ul><p>Hva indikerer denne oppførselen i henhold til definisjonene av <strong>bias</strong> og <strong>varians</strong>?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s2",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Lav varians, fordi modellen er stabil på tvers av ulike treningssett"
+                },
+                {
+                  "id": "b",
+                  "html": "Høy bias, fordi modellen er systematisk forskjøvet bort fra de sanne verdiene"
+                },
+                {
+                  "id": "c",
+                  "html": "Høy varians, fordi modellen overtilpasser seg treningsdataene og dermed generaliserer dårlig"
+                },
+                {
+                  "id": "d",
+                  "html": "Undertilpasning, fordi både trenings- og valideringsfeil forblir høye"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 3</strong></p><p>-----------------</p><p>Et regresjonsproblem modelleres ved hjelp av polynomer av ulike grader. For hver modell måles treningsfeil og valideringsfeil:</p><table><tr><th>Modell</th><th>Maks orden på polynom</th><th>Trenings-MSE</th><th>Validerings- MSE</th></tr><tr><td>A</td><td>1</td><td>34</td><td>34</td></tr><tr><td>B</td><td>3</td><td>12</td><td>14</td></tr><tr><td>C</td><td>12</td><td>0.02</td><td>110</td></tr></table><p>Hvilken modell overtilpasser?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s3",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Modell B"
+                },
+                {
+                  "id": "b",
+                  "html": "Ingen"
+                },
+                {
+                  "id": "c",
+                  "html": "Modell A"
+                },
+                {
+                  "id": "d",
+                  "html": "Modell C"
+                }
+              ],
+              "correct": "d",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 4</strong></p><p>-----------------</p><p>Et regresjonstre skal splitte dataene i en gitt node. For hver mulig feature beregner treet hvor stor variansen i target-verdiene blir etter splitten:</p><p>Split på Feature X → varians etter splitt = 2.4<br>Split på Feature Y → varians etter splitt = 0.9</p><p>I henhold til splittregelen for regresjonstrær, hvilken feature vil treet velge?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s4",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Det velger tilfeldig mellom de to"
+                },
+                {
+                  "id": "b",
+                  "html": "Feature X"
+                },
+                {
+                  "id": "c",
+                  "html": "Feature Y"
+                },
+                {
+                  "id": "d",
+                  "html": "Det velger splittet med høyest varians"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "part5",
+          "title": "Part 5",
+          "minScore": 0,
+          "content": [
+            {
+              "type": "html",
+              "html": "<p><strong>Spørsmål 1</strong></p><p>-----------------</p><p>Et perceptron regner ut en vektet sum av inputene sine og bruker deretter Heaviside step-funksjonen.</p><p>Hvilken egenskap ved Heaviside-funksjonen gjør den uegnet for gradientbasert optimalisering?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s1",
+              "prompt": "Velg ett alternativ:",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Den returnerer negative verdier for noen input"
+                },
+                {
+                  "id": "b",
+                  "html": "Den er avhengig av antall input-features"
+                },
+                {
+                  "id": "c",
+                  "html": "Den er ikke deriverbar overalt, og har samtidig derivert null nesten overalt"
+                },
+                {
+                  "id": "d",
+                  "html": "Den produserer output-verdier utenfor intervallet [0,1]"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 2</strong></p><p>-----------------</p><p>Se på følgende datasett med to binære input-features og en binær output:</p><table><tr><th>x1</th><th>x2</th><th>y</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table><p>Hvorfor kan ikke et enkelt perceptron lære denne samanhengen?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s2",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Fordi et perceptron kun kan lære problemer med mer enn to features"
+                },
+                {
+                  "id": "b",
+                  "html": "Fordi XOR-mønsteret ikke er lineært separerbart"
+                },
+                {
+                  "id": "c",
+                  "html": "Fordi perceptroner krever kontinuerlige labels, ikke binære labels"
+                },
+                {
+                  "id": "d",
+                  "html": "Fordi perceptronens bias må være null for binære input"
+                }
+              ],
+              "correct": "b",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 3</strong></p><p>-----------------</p><p>Å erstatte Heaviside step-funksjonen med en sigmoid-aktivering i et nevron endrer modellens oppførsel.</p><p>Hva er den viktigste konsekvensen av å bruke sigmoid i stedet for step-funksjonen?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s3",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Modellen støtter ikke lenger binær klassifikasjon"
+                },
+                {
+                  "id": "b",
+                  "html": "Nevronet blir deriverbart og kan trenes med gradient descent"
+                },
+                {
+                  "id": "c",
+                  "html": "Nevronet blir lineært både i parametrene og inputene"
+                },
+                {
+                  "id": "d",
+                  "html": "Nevronet gir alltid enten 0 eller 1 som output"
+                }
+              ],
+              "correct": "b",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 4</strong></p><p>-----------------</p><p>Under trening av et nevralt nettverk med gradient descent brukes backpropagation for å oppdatere vektene.</p><p>Hva er hovedformålet med backpropagation-algoritmen?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s4",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Å beregne hvordan endringer i hver vekt påvirker loss ved å bruke kjerneregelen bakover gjennom nettverket"
+                },
+                {
+                  "id": "b",
+                  "html": "Å søke tilfeldig etter vektverdier til modellen presterer godt"
+                },
+                {
+                  "id": "c",
+                  "html": "Å sikre at alle nevroner aktiveres med samme output-verdi"
+                },
+                {
+                  "id": "d",
+                  "html": "Å fjerne skjulte lag som ikke forbedrer treningsnøyaktigheten"
+                }
+              ],
+              "correct": "a",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "part6",
+          "title": "Part 6",
+          "minScore": 0,
+          "content": [
+            {
+              "type": "html",
+              "html": "<p><strong>Spørsmål 1</strong></p><p>-----------------</p><p>Hvilken størrelse forsøker k-means å minimere?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s1",
+              "prompt": "Velg ett alternativ:",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Den gjennomsnittlige avstanden mellom ulike cluster-sentroider"
+                },
+                {
+                  "id": "b",
+                  "html": "Summen av kvadrerte avstander mellom hvert punkt og den tildelte sentroiden"
+                },
+                {
+                  "id": "c",
+                  "html": "Silhouette-koeffisienten"
+                },
+                {
+                  "id": "d",
+                  "html": "Calinski–Harabasz-scoren"
+                }
+              ],
+              "correct": "b",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 2</strong></p><p>-----------------</p><p>Ved sentroid-initialisering i k-means++ velges neste sentroid ved å sample et datapunkt med sannsynlighet proporsjonal med kvadratet av avstanden til den nærmeste eksisterende sentroiden.</p><p>Hvorfor er denne strategien å foretrekke fremfor å alltid velge punktet som ligger lengst unna?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s2",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Den garanterer lik avstand mellom alle sentroider"
+                },
+                {
+                  "id": "b",
+                  "html": "Den velger kun punkter med lav varians"
+                },
+                {
+                  "id": "c",
+                  "html": "Den foretrekker punkter som ligger nær allerede valgte sentroider"
+                },
+                {
+                  "id": "d",
+                  "html": "Den sprer sentroidene samtidig som den beholder tilfeldighet, noe som gjør det mer sannsynlig at sentroidene plasseres nær sentrum av de ekte klyngene i stedet for ute ved kantene"
+                }
+              ],
+              "correct": "d",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 3</strong></p><p>-----------------</p><p>Hvorfor er det vanskelig å velge antall klynger k i K-means?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s3",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Det finnes én enkelt metrikk som alltid gir det optimale k, men denne er beregningstung og det er vanskelig å approksimere den"
+                },
+                {
+                  "id": "b",
+                  "html": "K-means velger automatisk det beste k under trening"
+                },
+                {
+                  "id": "c",
+                  "html": "Ulike metrikker kan foreslå ulike verdier for k"
+                },
+                {
+                  "id": "d",
+                  "html": "Den optimale verdien av k er alltid lik antall klasser i datasettet, men dette tallet er ukjent"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 4</strong></p><p>-----------------</p><p>Ifølge DBSCAN, tilhører to punkter samme klynge dersom:</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s4",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "De har identiske feature-vektorer"
+                },
+                {
+                  "id": "b",
+                  "html": "De begge ligger langt unna sin nærmeste sentroid"
+                },
+                {
+                  "id": "c",
+                  "html": "De befinner seg i samme Voronoi-region fra k-means"
+                },
+                {
+                  "id": "d",
+                  "html": "Det ene kan nås fra det andre gjennom en kjede av punkter der hvert skritt i kjeden har lengde som ikke overstiger ε"
+                }
+              ],
+              "correct": [
+                "d",
+                "a"
+              ],
+              "points": 2.5,
+              "wrongPoints": -0.83,
+              "explanation": "<p>Sensurmerknad: Alternativet med identiske vektorer («De har identiske feature-vektorer») ble også godkjent.</p>"
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "part7",
+          "title": "Part 7",
+          "minScore": 0,
+          "content": [
+            {
+              "type": "html",
+              "html": "<p><strong>Spørsmål 1</strong></p><p>-----------------</p><p>PCA konstruerer nye akser (prinsipalkomponenter) som er lineære kombinasjoner av de opprinnelige feature-ene.</p><p>Hva er hensikten med å tvinge disse komponentene til å være ortogonale?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s1",
+              "prompt": "Velg ett alternativ:",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Å sikre at hver komponent fanger opp samme mengde varians som de andre"
+                },
+                {
+                  "id": "b",
+                  "html": "Å sikre at hver komponent forklarer en ulik del av variansen uten overlappende informasjon"
+                },
+                {
+                  "id": "c",
+                  "html": "Å gjøre komponentene så korrelerte som mulig med hverandre"
+                },
+                {
+                  "id": "d",
+                  "html": "Å tvinge hovedkomponentene til å kode redundant informasjon"
+                }
+              ],
+              "correct": "b",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 2</strong></p><p>-----------------</p><p>t-SNE produserer en lavdimensjonal embedding av treningsdatasettet.</p><p>Hvorfor kan ikke denne embeddingen brukes direkte på nye, usette data?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s2",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Fordi t-SNE forsøker å lære en global lineær mapping fra høy til lav dimensjon"
+                },
+                {
+                  "id": "b",
+                  "html": "Fordi t-SNE optimaliserer de lavdimensjonale posisjonene til de opprinnelige datapunktene direkte i stedet for å lære en transformasjon"
+                },
+                {
+                  "id": "c",
+                  "html": "Fordi projeksjonsmatrisen som t-SNE beregner er for stor til å lagres, og derfor ikke kan gjenbrukes"
+                },
+                {
+                  "id": "d",
+                  "html": "Fordi t-SNE krever at alle punkter beholder globale avstander, noe som ikke kan håndheves for nye data"
+                }
+              ],
+              "correct": "b",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 3</strong></p><p>-----------------</p><p>I SNE og t-SNE minimeres KL-divergensen mellom den høydimensjonale fordelingen P og den lavdimensjonale fordelingen Q.</p><p>Hva er hensikten med denne minimeringen?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s3",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Å tvinge den lavdimensjonale mappingen til å forandre nabolagene mest mulig"
+                },
+                {
+                  "id": "b",
+                  "html": "Å sikre at punkter som er fjernt fra hverandre i høydimensjonalt rom havner tett sammen i lavdimensjonalt rom"
+                },
+                {
+                  "id": "c",
+                  "html": "Å garantere at alle klynger blir strengt lineært separerbare i embedding-en"
+                },
+                {
+                  "id": "d",
+                  "html": "Å bevare nabolagsrelasjoner ved å sørge for at like punkter forblir nære hverandre i lavdimensjonalt rom"
+                }
+              ],
+              "correct": "d",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 4</strong></p><p>-----------------</p><p>Isolation Forest tilordner anomali-score basert på antall splitt som trengs for å isolere et punkt i trærne — punkter som isoleres med færre splitt får høyere score.</p><p>Hvorfor får anomalier typisk høyere anomalipoeng?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s4",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Fordi anomalier har en tendens til å bli isolert tidligere i den rekursive oppdelingen, noe som gir kortere sti-lengder"
+                },
+                {
+                  "id": "b",
+                  "html": "Fordi anomalier krever dypere trær for å separeres på grunn av avstanden fra klynge-sentrene"
+                },
+                {
+                  "id": "c",
+                  "html": "Fordi anomalier ofte ligger i områder med lav data-tetthet, noe som gjør dem enklere å isolere med få splitt"
+                },
+                {
+                  "id": "d",
+                  "html": "Fordi anomalier generelt har færre naboer, noe som bidrar til kortere isolasjonsstier"
+                }
+              ],
+              "correct": [
+                "a",
+                "c"
+              ],
+              "points": 2.5,
+              "wrongPoints": -0.83,
+              "explanation": "<p>Sensurmerknad: Alternativet med «low density» («… lav data-tetthet …») ble også godkjent.</p>"
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "part8",
+          "title": "Part 8",
+          "minScore": 0,
+          "content": [
+            {
+              "type": "html",
+              "html": "<p><strong>Spørsmål 1</strong></p><p>-----------------</p><p>Hvilket utsagn beskriver best Markov-egenskapen slik den brukes i reinforcement learning?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s1",
+              "prompt": "Velg ett alternativ:",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Den neste tilstanden avhenger av hele sekvensen av tidligere tilstander og handlinger"
+                },
+                {
+                  "id": "b",
+                  "html": "Den neste tilstanden er uforutsigbar uavhengig av agentens handling"
+                },
+                {
+                  "id": "c",
+                  "html": "Den neste tilstanden avhenger kun av den nåværende tilstanden og handlingen, og ikke av tidligere tilstander"
+                },
+                {
+                  "id": "d",
+                  "html": "Den neste tilstanden avhenger kun av belønningen og ikke av handlingen"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 2</strong></p><p>-----------------</p><p>I reinforcement learning velger agenten handlinger i henhold til en policy.</p><p>Hvilket av følgende beskriver best hva en policy er?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s2",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "En regel som velger en handling kun basert på belønningen mottatt i forrige tidssteg"
+                },
+                {
+                  "id": "b",
+                  "html": "En mekanisme som oppdaterer Q-verdier basert på temporal-difference-feil"
+                },
+                {
+                  "id": "c",
+                  "html": "En tabell eller funksjon som lagrer estimert retur for hver tilstand, uten å ta hensyn til handlinger"
+                },
+                {
+                  "id": "d",
+                  "html": "En tabell eller funksjon som spesifiserer hvilken handling som skal tas i hver tilstand"
+                }
+              ],
+              "correct": "d",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 3</strong></p><p>-----------------</p><p>Hva er hensikten med utforskingsfaktoren (ε) i en ε-greedy agent?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s3",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Å garantere at agenten lærer den optimale policyen uten noen gang å gjøre feil"
+                },
+                {
+                  "id": "b",
+                  "html": "Å tvinge agenten til alltid å velge handlingen med høyest Q-verdi"
+                },
+                {
+                  "id": "c",
+                  "html": "Å få agenten til å ignorere framtidige belønninger fullstendig"
+                },
+                {
+                  "id": "d",
+                  "html": "Å sørge for at agenten av og til velger en tilfeldig handling for å utforske miljøet"
+                }
+              ],
+              "correct": "d",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 4</strong></p><p>-----------------</p><p>Under Q-learning oppdaterer agenten estimatet sitt for verdien av å ta en gitt handling i en gitt tilstand. En del av denne oppdateringen bruker en diskonteringsfaktor γ.</p><p>Hva er rollen til γ i oppdateringen?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s4",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Den styrer hvor ofte agenten velger tilfeldige utforskende handlinger"
+                },
+                {
+                  "id": "b",
+                  "html": "Den bestemmer om policyen er deterministisk eller stokastisk"
+                },
+                {
+                  "id": "c",
+                  "html": "Den bestemmer hvor sterkt framtidige belønninger påvirker den nåværende Q-verdien"
+                },
+                {
+                  "id": "d",
+                  "html": "Den tvinger agenten til å alltid ignorere framtidige konsekvenser fullstendig"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "part9",
+          "title": "Part 9",
+          "minScore": 0,
+          "content": [
+            {
+              "type": "html",
+              "html": "<p><strong>Spørsmål 1</strong></p><p>-----------------</p><p>I Deep Q-Networks (DQN) erstatter vi Q-tabellen med et nevralt nettverk som predikerer Q-verdier. Under trening oppdaterer nettverket vektene sine ved hjelp av backpropagation.</p><p>Hva er hovedgrunnen til at et target network brukes i DQN?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s1",
+              "prompt": "Velg ett alternativ:",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Å sørge for at agenten alltid utforsker ved å legge til tilfeldig støy i den valgte handlingen"
+                },
+                {
+                  "id": "b",
+                  "html": "Å holde Q-verdiene som brukes som treningsmål stabile under læring"
+                },
+                {
+                  "id": "c",
+                  "html": "Å garantere at nettverket aldri overtilpasser replay-bufferet"
+                },
+                {
+                  "id": "d",
+                  "html": "Å la agenten beregne neste handling uten å bruke policyen"
+                }
+              ],
+              "correct": "b",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 2</strong></p><p>-----------------</p><p>I DQN lagres overgangene (state, action, reward, next-state, done) i en replay buffer, og mini-batcher samples under treningen.</p><p>Hvilket problem adresserer replay buffer primært?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s2",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Den gjør at treningseksemplene blir mindre korrelerte slik at nettverket ikke overtilpasser de nyeste erfaringene"
+                },
+                {
+                  "id": "b",
+                  "html": "Den forhindrer \"catastrophic forgetting\" ved å sikre at nettverket aldri ser gamle overganger på nytt"
+                },
+                {
+                  "id": "c",
+                  "html": "Den garanterer at hvert state–action-par blir samplet like mange ganger"
+                },
+                {
+                  "id": "d",
+                  "html": "Den gjør utforskning unødvendig, siden tidligere overganger allerede inneholder all nyttig informasjon"
+                }
+              ],
+              "correct": "a",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 3</strong></p><p>-----------------</p><p>Tradisjonell Q-learning bruker en tabell med Q-verdier, mens DQN bruker et nevralt nettverk som funksjonsapproksimator.</p><p>Hvilket av følgende beskriver korrekt en utfordring som oppstår når man bruker et nevralt nettverk i stedet for en tabell?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s3",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Nettverket fjerner behovet for en diskonteringsfaktor γ"
+                },
+                {
+                  "id": "b",
+                  "html": "Nettverket tvinger policyen til å bli deterministisk"
+                },
+                {
+                  "id": "c",
+                  "html": "Å oppdatere én Q-verdi i nettverket endrer også mange andre Q-verdier på grunn av vekt­deling"
+                },
+                {
+                  "id": "d",
+                  "html": "Nettverket kan ikke representere Q-verdier for mer enn én handling om gangen"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 4</strong></p><p>-----------------</p><p>En agent trenes til å maksimere en belønningsfunksjon i et forsterkningslæringsmiljø. Under treningen oppdager agenten en atferd som gir svært høy belønning, men som tydeligvis ikke er den atferden designeren hadde ment.</p><p>Hvorfor skjer dette?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s4",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "Fordi agenten utnytter utilsiktede svakheter i hvordan belønningen er definert."
+                },
+                {
+                  "id": "b",
+                  "html": "Fordi agenten bare kan lære av umiddelbare belønninger og ignorerer langsiktige konsekvenser."
+                },
+                {
+                  "id": "c",
+                  "html": "Fordi agenten ikke kan håndtere situasjoner der mer enn ett mål er til stede."
+                },
+                {
+                  "id": "d",
+                  "html": "Fordi oppdateringsregelen fjerner innflytelsen fra fremtidige belønninger fullstendig."
+                }
+              ],
+              "correct": "a",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "id": "part10",
+          "title": "Part 10",
+          "minScore": 0,
+          "content": [
+            {
+              "type": "code",
+              "code": "# Question 1 / Spørsmål 1\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nscaler.fit(X_train)\nX_train_scaled = scaler.transform(X_train)"
+            },
+            {
+              "type": "html",
+              "html": "<p><strong>Spørsmål 1</strong></p><p>Du har trent en modell med kode gitt over.</p><p>Du ønsker nå å evaluere modellen på <code>X_test</code>.</p><p>Hvilken kodelinje bruker samme skalering på testdataene?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s1",
+              "prompt": "Velg ett alternativ:",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "X_test_scaled = StandardScaler().fit_transform(X_test)"
+                },
+                {
+                  "id": "b",
+                  "html": "X_test_scaled = X_test / X_train.mean(axis=0)"
+                },
+                {
+                  "id": "c",
+                  "html": "X_test_scaled = scaler.transform(X_test)"
+                },
+                {
+                  "id": "d",
+                  "html": "X_test_scaled = scaler.fit(X_test)"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "code",
+              "code": "# Question 2 / Spørsmål 2\nimport numpy as np\nz = np.matmul(X, w)\ny_pred = 1 / (1 + np.exp(-z))"
+            },
+            {
+              "type": "html",
+              "html": "<p><strong>Spørsmål 2</strong></p><p>-----------------</p><p>Anta <code>X</code> er et 2D NumPy-array med shape <code>(n_samples, n_features)</code> og <code>w</code> er et 1D-array med shape <code>(n_features,)</code>.</p><p>Hva inneholder <code>y_pred</code> etter at du har kjørt koden over?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s2",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "For hvert sample får vi score som kan anta hvilken som helst reell verdi"
+                },
+                {
+                  "id": "b",
+                  "html": "Logaritmen av de predikerte sannsynlighetene for hvert sample"
+                },
+                {
+                  "id": "c",
+                  "html": "Predikerte sannsynligheter i intervallet (0, 1) for hvert sample"
+                },
+                {
+                  "id": "d",
+                  "html": "Klasse-labels 0 eller 1 for hvert sample"
+                }
+              ],
+              "correct": "c",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "html",
+              "html": "<p>&nbsp;</p><p><strong>Spørsmål 3</strong></p><p>Du ønsker å splitte datasettet i en treningsdel og en testdel.</p><p>Hvilken funksjon gjør dette?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s3",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "numpy.random.separate(X, y)"
+                },
+                {
+                  "id": "b",
+                  "html": "sklearn.model_selection.train_test_split(X, y)"
+                },
+                {
+                  "id": "c",
+                  "html": "pandas.Series.split_dataset(X, y)"
+                },
+                {
+                  "id": "d",
+                  "html": "matplotlib.pyplot.partition(X, y)"
+                }
+              ],
+              "correct": "b",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            },
+            {
+              "type": "code",
+              "code": "# Question 4 / Spørsmål 4\nbuffer = [...]"
+            },
+            {
+              "type": "html",
+              "html": "<p><strong>Spørsmål 4</strong></p><p>------------------</p><p>Du har en replay-buffer lagret som en liste med transisjoner, se kode over.</p><p>Hvilken Python-funksjon brukes for å trekke en tilfeldig minibatch?</p>"
+            },
+            {
+              "type": "choice",
+              "id": "s4",
+              "prompt": "Velg ett alternativ",
+              "options": [
+                {
+                  "id": "a",
+                  "html": "np.take(buffer, 32)"
+                },
+                {
+                  "id": "b",
+                  "html": "random.sample(buffer, k=32)"
+                },
+                {
+                  "id": "c",
+                  "html": "np.take(buffer, 32)"
+                },
+                {
+                  "id": "d",
+                  "html": "buffer.sort()"
+                }
+              ],
+              "correct": "b",
+              "points": 2.5,
+              "wrongPoints": -0.83
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Mellomfiler og rå kildefiler (opphavsrett) – bare exams/<id>/ committes
+inbox/_work/
+inbox/ferdig/
+inbox/*.pdf
+inbox/*.docx
+__pycache__/
+.claude/settings.local.json
