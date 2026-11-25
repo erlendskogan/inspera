@@ -90,6 +90,9 @@ def check_html(rep: Report, exam_dir: Path, where: str, html: str):
     stripped = html.replace("$$", "")
     if re.search(r"(?<![\\\w])\$[^$\s][^$]*\$", stripped):
         rep.warn(where, "fant $...$ – enkel $ støttes ikke som matte. Bruk \\( ... \\) for inline-matte")
+    for seg in re.findall(r"\\\(.*?\\\)|\\\[.*?\\\]|\$\$.*?\$\$", html, re.S):
+        if re.search(r"<[A-Za-z!/?]", seg):
+            rep.err(where, f"'<' i matte leses som en HTML-tagg og ødelegger formelen: {seg[:50]!r} – bruk \\lt")
     for src in SRC_RE.findall(html):
         check_local_file(rep, exam_dir, where, src)
 
@@ -437,6 +440,7 @@ def validate(exam_dir: Path) -> tuple[Report, dict | None]:
         "title": exam.get("title", exam_dir.name),
         "course": exam.get("course"),
         "category": exam.get("category"),
+        "subtitle": exam.get("subtitle"),
         "date": exam.get("date"),
         "durationMinutes": exam.get("durationMinutes"),
         "questions": n_questions,

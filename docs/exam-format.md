@@ -23,6 +23,7 @@ exams/<id>/
   "id": "tdt4172-h2025",                 // = mappenavnet
   "title": "TDT4172 1 Introduksjon til maskinlæring",   // vises som i Inspera: "<KODE> 1 <Navn>"
   "course": "TDT4172",                   // valgfri
+  "subtitle": "Eksamen høst 2025",       // valgfri – vises under tittelen på startsiden (skiller like titler)
   "category": "Tidligere eksamener",     // valgfri – gruppe/filter på startsiden (f.eks. "Prøveeksamener")
   "date": "2025-11-25",                  // valgfri, ISO-dato
   "durationMinutes": 240,                // valgfri – viser nedtelling i headeren
@@ -112,6 +113,7 @@ f.eks. tekst → flervalg → tekst → flervalg (slik TDT4172-eksamenen gjør).
 - Vanlig HTML: `<p> <strong> <em> <sub> <sup> <ul> <ol> <table> <br> <h3> <pre><code>` osv.
 - **Matte (MathJax):** inline `\\( … \\)`, display `\\[ … \\]` eller `$$ … $$`.
   I JSON må backslash dobles: `"\\(\\frac{a}{b}\\)"`. Enkel `$…$` støttes **ikke**.
+  Skriv `<` i matte som `\\lt` (ellers leses `\\(X<Y\\)` som en HTML-tagg).
 - Bilder inne i HTML: `<img src="img/fig.png" style="width:300px">` (sti relativ til eksamensmappen).
 - Tabeller får svarte 1px-rammer som i Inspera. Legg `class="striped"` på `<table>` for stripete rader.
 - `[[navn]]` plasserer et innebygd svarfelt definert i `fields`. Hvert felt brukes nøyaktig én gang.

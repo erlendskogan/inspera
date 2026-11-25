@@ -27,6 +27,7 @@
     .tag { display: inline-block; border: 1px solid #444; font-size: 9px; padding: 1px 4px; margin-right: 4px; letter-spacing: .5px; text-transform: uppercase; }
     .tag.dark { background: #222; color: #fff; border-color: #222; }
     .card h2 { font-size: 18px; font-weight: normal; margin: 12px 0 8px; }
+    .subtitle { font-size: 14px; font-weight: bold; color: #00509e; margin: -2px 0 8px; }
     .meta { font-size: 12px; color: #333; margin-bottom: 12px; }
     .meta i { margin: 0 4px 0 6px; }
     .status { font-size: 12px; padding: 10px 12px; background: #fff9e6; margin: 0 -20px 14px; display: flex; align-items: center; gap: 8px; }
@@ -110,7 +111,7 @@
         const rows = exams.filter((e) => {
           const s = state(e.id);
           if (category !== 'Alle' && catOf(e) !== category) return false;
-          if (q && !`${e.title} ${e.course || ''} ${e.date || ''} ${catOf(e)}`.toLowerCase().includes(q)) return false;
+          if (q && !`${e.title} ${e.subtitle || ''} ${e.course || ''} ${e.date || ''} ${catOf(e)}`.toLowerCase().includes(q)) return false;
           return tab === 'delivered' ? s && s.delivered : !(s && s.delivered);
         });
         if (!exams.length) {
@@ -145,6 +146,7 @@
           return `${head}<div class="card">
             <div class="row1"><div><span class="tag">Individuell</span>${s && s.delivered ? '<span class="tag dark">Levert</span>' : ''}</div><div>${esc(e.course || '')}</div></div>
             <h2>${esc(e.title)}</h2>
+            ${e.subtitle ? `<div class="subtitle">${esc(e.subtitle)}</div>` : ''}
             <div class="meta">${meta}</div>
             ${status}
             <div class="btns"><a class="btn primary" href="player.html?exam=${encodeURIComponent(e.id)}">${btn}</a></div>
